@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🎵 Eletiva: Gama na Música - Descubra os Ritmos 🎶</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Arial', sans-serif;
+      background: linear-gradient(135deg, #1e1e2f, #3b3b58);
+      color: white;
+      height: 100vh;
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    /* Elementos de fundo animados */
+    .floating {
+      position: absolute;
+      font-size: 30px;
+      animation: floatMove linear infinite;
+      opacity: 0.6;
+    }
+
+    @keyframes floatMove {
+      from { transform: translateY(110vh) rotate(0deg); }
+      to { transform: translateY(-10vh) rotate(360deg); }
+    }
+
+    /* Tela de Loading */
+    #loading {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, #1e1e2f, #3b3b58);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      z-index: 10;
+    }
+
+    .loader {
+      border: 6px solid rgba(255,255,255,0.3);
+      border-top: 6px solid #ffcc00;
+      border-radius: 50%;
+      width: 50px;
+      height: 50px;
+      animation: spin 1s linear infinite;
+      margin-top: 20px;
+    }
+
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    /* Conteúdo */
+    #intro, #menu, .page {
+      display: none;
+      text-align: center;
+      padding: 20px;
+      animation: fadeIn 1s ease;
+      max-width: 700px;
+      overflow-y: auto;
+      max-height: 90vh;
+      border-radius: 15px;
+      background: rgba(0,0,0,0.5);
+      box-shadow: 0 0 20px rgba(255,255,255,0.2);
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    h1 {
+      font-size: 32px;
+      margin-bottom: 20px;
+      color: #ffcc00;
+      text-shadow: 2px 2px 5px #000;
+    }
+
+    h2 {
+      color: #ffdd33;
+    }
+
+    button {
+      margin: 10px;
+      padding: 14px 28px;
+      border: none;
+      border-radius: 15px;
+      background: linear-gradient(45deg, #ffcc00, #ff9900);
+      font-size: 18px;
+      cursor: pointer;
+      animation: floatBtn 3s ease-in-out infinite;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    button:hover {
+      transform: translateY(-5px) scale(1.05);
+      box-shadow: 0 10px 20px rgba(0,0,0,0.5);
+    }
+
+    @keyframes floatBtn {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-5px); }
+    }
+
+    .page p, #intro p {
+      line-height: 1.6;
+      text-align: justify;
+      margin-bottom: 15px;
+    }
+  </style>
+</head>
+<body>
+  <!-- Tela de Loading -->
+  <div id="loading">
+    <h2>Carregando...</h2>
+    <div class="loader"></div>
+    <div class="floating" style="left:10%; animation-duration:6s;">🎵</div>
+    <div class="floating" style="left:30%; animation-duration:5s;">🎶</div>
+    <div class="floating" style="left:50%; animation-duration:7s;">🎼</div>
+    <div class="floating" style="left:70%; animation-duration:6.5s;">🎷</div>
+    <div class="floating" style="left:90%; animation-duration:5.5s;">🎹</div>
+  </div>
+
+  <!-- Introdução -->
+  <div id="intro">
+    <h1>🎵 Eletiva: Gama na Música 🎶</h1>
+    <h3>Ementa</h3>
+    <p>
+      Esta disciplina explora a conexão entre a música e o mundo natural. Investigaremos como as paisagens sonoras de diferentes biomas, como florestas, desertos e oceanos, inspiram a criação musical. Além disso, analisamos como a geografia e a biologia influenciam a diversidade de estilos musicais em diferentes culturas ao longo do tempo, promovendo a compreensão interdisciplinar.
+    </p>
+    <h3>Justificativa</h3>
+    <p>
+      A criação desta disciplina eletiva se justifica pela oportunidade de conectar o currículo de ciências biológicas e geografia com a expressão artística da música. A disponibilidade de instrumentos musicais na escola será utilizada de forma prática e criativa, permitindo aos estudantes experimentarem a criação sonora. Esta abordagem interdisciplinar enriquece o aprendizado, estimula a criatividade, o pensamento crítico e a apreciação da arte e da ciência como campos interligados.
+    </p>
+    <button onclick="goToMenu()">Continuar para o Menu</button>
+  </div>
+
+  <!-- Menu Principal -->
+  <div id="menu">
+    <h1>🎵 Eletiva: Gama na Música 🎶</h1>
+    <button onclick="openPage('classica')">Música Clássica</button><br>
+    <button onclick="openPage('afrobeat')">Afrobeat</button><br>
+    <button onclick="openPage('rap')">Rap</button><br>
+    <button onclick="openPage('latinos')">Ritmos Latinos</button>
+  </div>
+
+  <!-- Páginas -->
+  <div id="classica" class="page">
+    <h2>Música Clássica</h2>
+    <p>
+      A música clássica é um gênero musical sofisticado, desenvolvido na Europa entre os séculos XVII e XIX. É caracterizada pelo uso de orquestras completas, composições estruturadas, harmonia complexa e técnicas avançadas de instrumentos de corda, sopro e percussão. Grandes compositores como Beethoven, Mozart, Bach e Chopin contribuíram para obras que equilibram emoção, técnica e beleza estética.
+    </p>
+    <p>
+      O estudo da música clássica ajuda a compreender teoria musical, história da arte e apreciação estética, além de inspirar disciplina e sensibilidade artística.
+    </p>
+    <button onclick="backToMenu()">Voltar ao Menu</button>
+  </div>
+
+  <div id="afrobeat" class="page">
+    <h2>Afrobeat</h2>
+    <p>
+      O Afrobeat surgiu na África Ocidental nos anos 1970, especialmente na Nigéria, com Fela Kuti como pioneiro. Mistura ritmos africanos tradicionais com jazz, funk e música popular, criando músicas altamente rítmicas, dançantes e politicamente engajadas. É marcado por percussão intensa, riffs de metais e vocais poderosos.
+    </p>
+    <p>
+      Este gênero promove consciência cultural, celebração da herança africana e influência global na música contemporânea.
+    </p>
+    <button onclick="backToMenu()">Voltar ao Menu</button>
+  </div>
+
+  <div id="rap" class="page">
+    <h2>Rap</h2>
+    <p>
+      O rap é um gênero musical que emergiu nos Estados Unidos na década de 1970, ligado à cultura hip-hop. Caracteriza-se por rimas faladas ou cantadas sobre batidas fortes e ritmos marcantes, abordando temas sociais, políticos e experiências de vida. Grandes nomes incluem Tupac, Notorious B.I.G. e Eminem.
+    </p>
+    <p>
+      O rap é uma ferramenta de expressão cultural, reflexão social e identidade urbana, promovendo criatividade, linguagem e storytelling musical.
+    </p>
+    <button onclick="backToMenu()">Voltar ao Menu</button>
+  </div>
+
+  <div id="latinos" class="page">
+    <h2>Ritmos Latinos</h2>
+    <p>
+      Os ritmos latinos incluem gêneros como salsa, merengue, bachata, cumbia e reggaeton. São caracterizados por batidas dançantes, instrumentos percussivos e influência de culturas afro-latinas. Estes estilos promovem celebração, movimento e conexão cultural.
+    </p>
+    <p>
+      Além da diversão, estes ritmos ajudam a compreender a diversidade cultural da América Latina e sua história musical.
+    </p>
+    <button onclick="backToMenu()">Voltar ao Menu</button>
+  </div>
+
+  <script>
+    // Fundo animado adicional contínuo
+    const emojis = ['🎵','🎶','🎼','🎹','🥁','🎷','🎸'];
+    for(let i=0; i<15; i++){
+      const span = document.createElement('div');
+      span.classList.add('floating');
+      span.style.left = Math.random()*100+'%';
+      span.style.animationDuration = (5+Math.random()*5)+'s';
+      span.innerText = emojis[Math.floor(Math.random()*emojis.length)];
+      document.body.appendChild(span);
+    }
+
+    // Mostra intro após loading
+    setTimeout(() => {
+      document.getElementById("loading").style.display = "none";
+      document.getElementById("intro").style.display = "block";
+    }, 3000);
+
+    function goToMenu() {
+      document.getElementById("intro").style.display = "none";
+      document.getElementById("menu").style.display = "block";
+    }
+
+    function openPage(id) {
+      document.getElementById("menu").style.display = "none";
+      document.querySelectorAll(".page").forEach(p => p.style.display = "none");
+      document.getElementById(id).style.display = "block";
+    }
+
+    function backToMenu() {
+      document.querySelectorAll(".page").forEach(p => p.style.display = "none");
+      document.getElementById("menu").style.display = "block";
+    }
+  </script>
+</body>
+</html>
